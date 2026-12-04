@@ -110,6 +110,10 @@
     .perfil__num { flex: none; font-family: var(--mono); font-size: .78rem; font-weight: 700; background: var(--noite); color: var(--ambar); border-radius: 8px; padding: .25rem .45rem }
     .perfil__txt small { display: block; font-weight: 600; font-size: .76rem; opacity: .75 }
     .perfil__seta { margin-left: auto; flex: none; width: 20px; height: 20px }
+    .perfil--grupo { justify-content: center; min-height: 60px; font-size: 1.08rem; text-transform: uppercase; letter-spacing: .02em; background: #179c4a; border-color: #179c4a; color: #fff; box-shadow: 0 10px 30px rgba(23, 156, 74, .35) }
+    .perfil--grupo:hover { background: #1db456 }
+    .perfil--grupo .perfil__seta { margin-left: 0 }
+    .perfil--meio { max-width: 520px; margin: 20px auto 0 }
     .acao__nota { margin: 10px 0 0; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: .78rem; color: var(--cinza) }
     .acao__nota svg { width: 16px; height: 16px; fill: #25d366; flex: none }
 
@@ -187,7 +191,7 @@
     /* barra fixa no celular */
     .fixa { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(7, 13, 28, .97) 60%, rgba(7, 13, 28, 0)); transform: translateY(110%); transition: transform .3s ease }
     .fixa.is-visivel { transform: none }
-    .fixa a { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 14px; background: var(--ambar); color: var(--noite); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; font-size: .92rem }
+    .fixa a { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 14px; background: #179c4a; color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; font-size: .92rem }
 
     /* ---------- celular: título + escolha de perfil na primeira tela ---------- */
     @media (max-width: 899px) {
@@ -297,21 +301,10 @@
               <div><b data-c="s">--</b><span>seg</span></div>
             </div>
             <p class="contagem--aovivo">A aula começou</p>
-            <p class="acao__pergunta">Qual é o seu momento no SAP? <span>Toque no seu perfil para garantir a vaga.</span></p>
-            <div class="perfis">
-              <a class="perfil js-grupo" data-perfil="funcional" data-posicao="hero" href="#grupo">
-                <span class="perfil__num">01</span><span class="perfil__txt">Sou consultor funcional<small>Quero entender o desenvolvimento</small></span>
-                <svg class="perfil__seta" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z" /></svg>
-              </a>
-              <a class="perfil js-grupo" data-perfil="key-user" data-posicao="hero" href="#grupo">
-                <span class="perfil__num">02</span><span class="perfil__txt">Sou operador ou key user<small>Quero sair da operação</small></span>
-                <svg class="perfil__seta" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z" /></svg>
-              </a>
-              <a class="perfil js-grupo" data-perfil="futuro-dev" data-posicao="hero" href="#grupo">
-                <span class="perfil__num">03</span><span class="perfil__txt">Quero ser desenvolvedor ABAP<small>Começando do zero</small></span>
-                <svg class="perfil__seta" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z" /></svg>
-              </a>
-            </div>
+            <p class="acao__pergunta">Garanta sua vaga na aula <span>Entre no grupo do WhatsApp para receber o link.</span></p>
+            <a class="perfil perfil--grupo js-grupo" data-posicao="hero" href="https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK">Acessar o grupo agora!
+              <svg class="perfil__seta" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z" /></svg>
+            </a>
             <p class="acao__nota"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3z" /></svg>Gratuito. O link da aula chega pelo grupo do WhatsApp.</p>
           </div>
         </div>
@@ -397,21 +390,19 @@
           <span class="publico__tag">01 · funcional</span>
           <h3>Consultor funcional</h3>
           <p>Você quer se destacar, ter mais autonomia, entender o desenvolvimento e conversar de igual para igual com a equipe técnica.</p>
-          <a class="perfil js-grupo" data-perfil="funcional" data-posicao="publicos" href="#grupo">Quero participar</a>
         </article>
         <article class="publico">
           <span class="publico__tag">02 · key user</span>
           <h3>Operador e key user</h3>
           <p>Você já usa o SAP no dia a dia e quer sair da operação, evoluir e descobrir novas possibilidades dentro do mercado SAP.</p>
-          <a class="perfil js-grupo" data-perfil="key-user" data-posicao="publicos" href="#grupo">Quero participar</a>
         </article>
         <article class="publico">
           <span class="publico__tag">03 · futuro dev</span>
           <h3>Futuro desenvolvedor ABAP</h3>
           <p>Você quer aprender programação, começar do zero e construir uma carreira no desenvolvimento SAP.</p>
-          <a class="perfil js-grupo" data-perfil="futuro-dev" data-posicao="publicos" href="#grupo">Quero participar</a>
         </article>
       </div>
+      <a class="perfil perfil--grupo perfil--meio js-grupo" data-posicao="publicos" href="https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK">Acessar o grupo agora!</a>
     </section>
 
     <section class="secao" aria-labelledby="t-sobre">
@@ -438,11 +429,7 @@
       <p class="final__data" aria-hidden="true">15.12</p>
       <h2 class="final__titulo" id="t-final">Sua jornada no SAP começa nessa aula</h2>
       <p class="final__sub">Terça, 15 de dezembro, às 20h. Ao vivo e gratuito.</p>
-      <div class="perfis">
-        <a class="perfil js-grupo" data-perfil="funcional" data-posicao="final" href="#grupo"><span class="perfil__num">01</span><span class="perfil__txt">Sou consultor funcional</span></a>
-        <a class="perfil js-grupo" data-perfil="key-user" data-posicao="final" href="#grupo"><span class="perfil__num">02</span><span class="perfil__txt">Sou operador ou key user</span></a>
-        <a class="perfil js-grupo" data-perfil="futuro-dev" data-posicao="final" href="#grupo"><span class="perfil__num">03</span><span class="perfil__txt">Quero ser desenvolvedor ABAP</span></a>
-      </div>
+      <a class="perfil perfil--grupo perfil--meio js-grupo" data-posicao="final" href="https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK">Acessar o grupo agora!</a>
     </section>
   </main>
 
@@ -452,22 +439,11 @@
   </footer>
 
   <div class="fixa" id="fixa">
-    <a href="#acao" data-posicao="barra-fixa">Garantir minha vaga na aula</a>
+    <a class="js-grupo" href="https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK" data-posicao="barra-fixa">Acessar o grupo agora!</a>
   </div>
 
   <script>
     (function () {
-      /* ---- link do grupo do WhatsApp por perfil (pode ser o mesmo grupo para os três) ---- */
-      var GRUPOS = {
-        'funcional': 'https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK',
-        'key-user': 'https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK',
-        'futuro-dev': 'https://chat.whatsapp.com/ErK6jrHK6deGtQ1YIlEZfK'
-      };
-      document.querySelectorAll('.js-grupo').forEach(function (a) {
-        var l = GRUPOS[a.getAttribute('data-perfil')];
-        if (l && l.indexOf('http') === 0) { a.href = l; a.rel = 'noopener' }
-      });
-
       /* ---- contagem até terça 15/12/2026 20:00 (Brasília) ---- */
       var ALVO = Date.parse('2026-12-15T20:00:00-03:00');
       var cartao = document.getElementById('cartao');
@@ -491,24 +467,21 @@
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (e) { fixa.classList.toggle('is-visivel', !e[0].isIntersecting) }).observe(acao);
       }
-      fixa.querySelector('a').addEventListener('click', function (ev) { ev.preventDefault(); acao.scrollIntoView({ behavior: 'smooth', block: 'center' }) });
 
-      /* ---- clique num perfil: Lead (Pixel + servidor) com o perfil, uma vez por visita; depois abre o WhatsApp ---- */
+      /* ---- clique no botão do grupo: Lead (Pixel + servidor), uma vez por visita; depois abre o WhatsApp ---- */
       var CHAVE = '_aes_jornada_lead';
       document.addEventListener('click', function (ev) {
         var a = ev.target.closest && ev.target.closest('.js-grupo');
         if (!a) return;
-        if (a.href.indexOf('http') !== 0) { ev.preventDefault(); return }   /* link do grupo ainda não configurado */
         var ja = false; try { ja = !!sessionStorage.getItem(CHAVE) } catch (e) { }
         if (ja) return;
         ev.preventDefault();
         var src = {}; try { src = JSON.parse(localStorage.getItem('_aes_src') || '{}') } catch (e) { }
-        var perfil = a.getAttribute('data-perfil') || '';
-        var p = { content_name: 'Jornada ABAP - Dez26', content_category: 'lancamento', canal: 'whatsapp', perfil: perfil, posicao_botao: a.getAttribute('data-posicao') || '', fonte: (window.AES_TRACK && window.AES_TRACK.fonte) || 'direto' };
+        var p = { content_name: 'Jornada ABAP - Dez26', content_category: 'lancamento', canal: 'whatsapp', posicao_botao: a.getAttribute('data-posicao') || '', fonte: (window.AES_TRACK && window.AES_TRACK.fonte) || 'direto' };
         if (src.utm_campaign) p.campanha = src.utm_campaign;
         if (src.utm_content) p.anuncio = src.utm_content;
         try { if (window.aesTrack) window.aesTrack('Lead', p) } catch (e) { }
-        try { if (window.clarity) { window.clarity('event', 'jornada_lead'); window.clarity('set', 'perfil', perfil) } } catch (e) { }
+        try { if (window.clarity) { window.clarity('event', 'jornada_lead') } } catch (e) { }
         try { sessionStorage.setItem(CHAVE, '1') } catch (e) { }
         setTimeout(function () { location.href = a.href }, 350);
       });
