@@ -51,6 +51,10 @@
     {
       "source": "/blackfriday",
       "destination": "/blackfriday.html"
+    },
+    {
+      "source": "/jornada",
+      "destination": "/jornada.html"
     }
   ]
 }
